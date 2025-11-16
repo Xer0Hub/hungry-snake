@@ -15,10 +15,6 @@ snake = Snake()
 food = Food()
 scoreboard = Scoreboard()
 
-"""Todo: Will eventually have to inject an event that evaluates the latest segment position, 
-minuses 20 off of it, then adds a new segment to that position. Will have to take into account 
-X or Y depending on where the trailing segment is"""
-
 screen.update()
 screen.listen()
 
