@@ -1,0 +1,78 @@
+<html>
+<head>
+<title>main.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #7a7e85;}
+.s3 { color: #bcbec4;}
+.s4 { color: #2aacb8;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+main.py</font>
+</center></td></tr></table>
+<pre><span class="s0">from </span><span class="s1">turtle </span><span class="s0">import </span><span class="s1">Screen</span>
+<span class="s0">from </span><span class="s1">snake </span><span class="s0">import </span><span class="s1">Snake</span>
+<span class="s0">import </span><span class="s1">time</span>
+<span class="s0">from </span><span class="s1">food </span><span class="s0">import </span><span class="s1">Food</span>
+<span class="s0">from </span><span class="s1">scoreboard </span><span class="s0">import </span><span class="s1">Scoreboard</span>
+
+<span class="s2">#Set up tools</span>
+<span class="s1">screen </span><span class="s3">= </span><span class="s1">Screen</span><span class="s3">()</span>
+<span class="s1">screen</span><span class="s3">.</span><span class="s1">setup</span><span class="s3">(</span><span class="s1">width</span><span class="s3">= </span><span class="s4">600</span><span class="s3">, </span><span class="s1">height</span><span class="s3">=</span><span class="s4">600</span><span class="s3">)</span>
+<span class="s1">screen</span><span class="s3">.</span><span class="s1">bgcolor</span><span class="s3">(</span><span class="s5">&quot;black&quot;</span><span class="s3">)</span>
+<span class="s1">screen</span><span class="s3">.</span><span class="s1">title</span><span class="s3">(</span><span class="s5">'Hungry SNAKE'</span><span class="s3">)</span>
+<span class="s1">screen</span><span class="s3">.</span><span class="s1">tracer</span><span class="s3">(</span><span class="s4">0</span><span class="s3">)</span>
+
+<span class="s1">snake </span><span class="s3">= </span><span class="s1">Snake</span><span class="s3">()</span>
+<span class="s1">food </span><span class="s3">= </span><span class="s1">Food</span><span class="s3">()</span>
+<span class="s1">scoreboard </span><span class="s3">= </span><span class="s1">Scoreboard</span><span class="s3">()</span>
+
+<span class="s5">&quot;&quot;&quot;Todo: Will eventually have to inject an event that evaluates the latest segment position,  
+minuses 20 off of it, then adds a new segment to that position. Will have to take into account  
+X or Y depending on where the trailing segment is&quot;&quot;&quot;</span>
+
+<span class="s1">screen</span><span class="s3">.</span><span class="s1">update</span><span class="s3">()</span>
+<span class="s1">screen</span><span class="s3">.</span><span class="s1">listen</span><span class="s3">()</span>
+
+<span class="s1">screen</span><span class="s3">.</span><span class="s1">onkey</span><span class="s3">(</span><span class="s1">snake</span><span class="s3">.</span><span class="s1">move_up</span><span class="s3">, </span><span class="s5">'Up'</span><span class="s3">)</span>
+<span class="s1">screen</span><span class="s3">.</span><span class="s1">onkey</span><span class="s3">(</span><span class="s1">snake</span><span class="s3">.</span><span class="s1">move_down</span><span class="s3">, </span><span class="s5">'Down'</span><span class="s3">)</span>
+<span class="s1">screen</span><span class="s3">.</span><span class="s1">onkey</span><span class="s3">(</span><span class="s1">snake</span><span class="s3">.</span><span class="s1">move_right</span><span class="s3">, </span><span class="s5">'Right'</span><span class="s3">)</span>
+<span class="s1">screen</span><span class="s3">.</span><span class="s1">onkey</span><span class="s3">(</span><span class="s1">snake</span><span class="s3">.</span><span class="s1">move_left</span><span class="s3">, </span><span class="s5">'Left'</span><span class="s3">)</span>
+
+<span class="s2">#TODO i need to find evidence I can manipulate the snake starting dir, then bind it to keys.</span>
+
+<span class="s1">game_is_on </span><span class="s3">= </span><span class="s0">True</span>
+<span class="s0">while </span><span class="s1">game_is_on</span><span class="s3">:</span>
+    <span class="s1">screen</span><span class="s3">.</span><span class="s1">update</span><span class="s3">()</span>
+    <span class="s1">time</span><span class="s3">.</span><span class="s1">sleep</span><span class="s3">(</span><span class="s4">0.1</span><span class="s3">)</span>
+    <span class="s1">snake</span><span class="s3">.</span><span class="s1">move</span><span class="s3">()</span>
+
+    <span class="s2">#Detect collision w food</span>
+    <span class="s0">if </span><span class="s1">snake</span><span class="s3">.</span><span class="s1">head</span><span class="s3">.</span><span class="s1">distance</span><span class="s3">(</span><span class="s1">food</span><span class="s3">) &lt; </span><span class="s4">15</span><span class="s3">:</span>
+        <span class="s1">food</span><span class="s3">.</span><span class="s1">refresh</span><span class="s3">()</span>
+        <span class="s1">snake</span><span class="s3">.</span><span class="s1">extend</span><span class="s3">()</span>
+        <span class="s1">scoreboard</span><span class="s3">.</span><span class="s1">increase_score</span><span class="s3">()</span>
+
+    <span class="s2">#Detect collision with wall</span>
+    <span class="s0">if </span><span class="s1">snake</span><span class="s3">.</span><span class="s1">head</span><span class="s3">.</span><span class="s1">xcor</span><span class="s3">() &gt; </span><span class="s4">280 </span><span class="s0">or </span><span class="s1">snake</span><span class="s3">.</span><span class="s1">head</span><span class="s3">.</span><span class="s1">xcor</span><span class="s3">() &lt; -</span><span class="s4">280 </span><span class="s0">or </span><span class="s1">snake</span><span class="s3">.</span><span class="s1">head</span><span class="s3">.</span><span class="s1">ycor</span><span class="s3">() &gt; </span><span class="s4">280 </span><span class="s0">or </span><span class="s1">snake</span><span class="s3">.</span><span class="s1">head</span><span class="s3">.</span><span class="s1">ycor</span><span class="s3">() &lt; -</span><span class="s4">280</span><span class="s3">:</span>
+        <span class="s1">game_is_on </span><span class="s3">= </span><span class="s0">False</span>
+        <span class="s1">scoreboard</span><span class="s3">.</span><span class="s1">game_over</span><span class="s3">()</span>
+
+    <span class="s2">#Detech collision with tail</span>
+    <span class="s0">for </span><span class="s1">segment </span><span class="s0">in </span><span class="s1">snake</span><span class="s3">.</span><span class="s1">segments</span><span class="s3">[</span><span class="s4">1</span><span class="s3">:]:</span>
+        <span class="s0">if </span><span class="s1">snake</span><span class="s3">.</span><span class="s1">head</span><span class="s3">.</span><span class="s1">distance</span><span class="s3">(</span><span class="s1">segment</span><span class="s3">) &lt; </span><span class="s4">10</span><span class="s3">:</span>
+            <span class="s1">game_is_on </span><span class="s3">= </span><span class="s0">False</span>
+            <span class="s1">scoreboard</span><span class="s3">.</span><span class="s1">game_over</span><span class="s3">()</span>
+
+
+
+<span class="s1">screen</span><span class="s3">.</span><span class="s1">exitonclick</span><span class="s3">()</span></pre>
+</body>
+</html>
